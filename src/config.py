@@ -32,6 +32,17 @@ class AppConfig:
     # AI Model Settings
     DEFAULT_AI_MODEL: str = os.getenv("DEFAULT_AI_MODEL", "gpt-4o-mini")
 
+    # ML Model Settings & Anomaly Contamination
+    DEFAULT_ANOMALY_CONTAMINATION: float = float(os.getenv("DEFAULT_ANOMALY_CONTAMINATION", "0.08"))
+    MIN_ANOMALY_CONTAMINATION: float = float(os.getenv("MIN_ANOMALY_CONTAMINATION", "0.01"))
+    MAX_ANOMALY_CONTAMINATION: float = float(os.getenv("MAX_ANOMALY_CONTAMINATION", "0.25"))
+    current_contamination: float = DEFAULT_ANOMALY_CONTAMINATION
+
+    def set_anomaly_contamination(self, value: float) -> None:
+        """Update the active Isolation Forest contamination parameter at runtime."""
+        clamped = max(self.MIN_ANOMALY_CONTAMINATION, min(self.MAX_ANOMALY_CONTAMINATION, float(value)))
+        self.current_contamination = round(clamped, 3)
+
     # Paths
     SAMPLE_DATA_PATH = DATA_DIR / "sample_incidents.csv"
     RUNBOOKS_PATH = RUNBOOKS_DIR

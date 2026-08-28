@@ -148,6 +148,25 @@ with st.sidebar:
         filtered_df = filtered_df[filtered_df["status"] == selected_status]
 
     st.markdown("---")
+    # SRE Model Configuration Section
+    st.subheader("⚙️ SRE Model Config")
+    with st.expander("🔧 Isolation Forest Tuning", expanded=False):
+        sidebar_contamination = st.slider(
+            "Contamination Rate",
+            min_value=config.MIN_ANOMALY_CONTAMINATION,
+            max_value=config.MAX_ANOMALY_CONTAMINATION,
+            value=float(st.session_state.get("contamination_rate", config.current_contamination)),
+            step=0.01,
+            key="sidebar_contamination_slider",
+            help="Proportion of outliers in the operational data expected by the SRE team."
+        )
+        if sidebar_contamination != config.current_contamination:
+            config.set_anomaly_contamination(sidebar_contamination)
+            st.session_state.contamination_rate = sidebar_contamination
+
+        st.caption(f"Active Config: `{config.current_contamination:.2f}` (Default: `{config.DEFAULT_ANOMALY_CONTAMINATION}`)")
+
+    st.markdown("---")
     # AI Engine Status
     st.subheader("🤖 AI Engine Status")
     if config.OPENAI_API_KEY:
@@ -410,8 +429,23 @@ with tab_anomalies:
     col_anom1, col_anom2 = st.columns([1, 1])
 
     with col_anom1:
-        contamination_rate = st.slider("Anomaly Detection Sensitivity (Contamination Rate)", 0.02, 0.20, 0.08, step=0.01)
-        anomaly_df = detect_operational_anomalies(filtered_df, contamination=contamination_rate)
+        st.markdown("#### ⚙️ SRE Model Parameter Configuration")
+        tab_contamination = st.slider(
+            "Isolation Forest Contamination Rate (Expected Anomaly %)",
+            min_value=config.MIN_ANOMALY_CONTAMINATION,
+            max_value=config.MAX_ANOMALY_CONTAMINATION,
+            value=float(config.current_contamination),
+            step=0.01,
+            key="tab_contamination_slider",
+            help="SRE configuration setting defining the proportion of operational anomalies expected by the Isolation Forest model."
+        )
+        if tab_contamination != config.current_contamination:
+            config.set_anomaly_contamination(tab_contamination)
+            st.session_state.contamination_rate = tab_contamination
+
+        st.caption(f"🔧 Config Setting: `config.current_contamination = {config.current_contamination:.2f}` (System Default: `{config.DEFAULT_ANOMALY_CONTAMINATION}`)")
+
+        anomaly_df = detect_operational_anomalies(filtered_df, contamination=config.current_contamination)
         anomalies_detected = anomaly_df[anomaly_df["is_anomaly"]]
 
         st.metric("Total Anomalies Detected", f"{len(anomalies_detected)}", f"{round(len(anomalies_detected)/len(anomaly_df)*100, 1)}% of total" if len(anomaly_df) else "0%")

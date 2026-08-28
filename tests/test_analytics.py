@@ -8,6 +8,7 @@ from src.analytics import (
     detect_operational_anomalies,
     get_at_risk_active_incidents,
 )
+from src.config import config
 from src.data_generator import generate_incidents_data
 
 @pytest.fixture
@@ -50,4 +51,27 @@ def test_detect_operational_anomalies(sample_df):
 def test_get_at_risk_active_incidents(sample_df):
     at_risk = get_at_risk_active_incidents(sample_df)
     assert isinstance(at_risk, pd.DataFrame)
+
+def test_config_anomaly_contamination_setting():
+    # Test setting and clamping
+    config.set_anomaly_contamination(0.15)
+    assert config.current_contamination == 0.15
+
+    # Test lower bound clamp
+    config.set_anomaly_contamination(0.001)
+    assert config.current_contamination == config.MIN_ANOMALY_CONTAMINATION
+
+    # Test upper bound clamp
+    config.set_anomaly_contamination(0.99)
+    assert config.current_contamination == config.MAX_ANOMALY_CONTAMINATION
+
+    # Reset to default
+    config.set_anomaly_contamination(config.DEFAULT_ANOMALY_CONTAMINATION)
+
+def test_detect_operational_anomalies_default_config(sample_df):
+    # Test execution when contamination is None (uses config.current_contamination)
+    config.set_anomaly_contamination(0.05)
+    anomaly_df = detect_operational_anomalies(sample_df, contamination=None)
+    assert "is_anomaly" in anomaly_df.columns
+    assert "anomaly_score" in anomaly_df.columns
 

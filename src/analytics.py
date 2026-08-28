@@ -3,6 +3,7 @@ from typing import Dict, Any, Tuple
 import pandas as pd
 import numpy as np
 from sklearn.ensemble import IsolationForest
+from src.config import config
 
 def calculate_kpis(df: pd.DataFrame) -> Dict[str, Any]:
     """Calculate key executive operational metrics from the incident dataframe."""
@@ -76,8 +77,14 @@ def calculate_service_breakdown(df: pd.DataFrame) -> pd.DataFrame:
     grouped["breach_rate_pct"] = ((grouped["breaches"] / grouped["total_incidents"]) * 100).round(1)
     return grouped.sort_values(by="total_incidents", ascending=False)
 
-def detect_operational_anomalies(df: pd.DataFrame, contamination: float = 0.08) -> pd.DataFrame:
+def detect_operational_anomalies(df: pd.DataFrame, contamination: float | None = None) -> pd.DataFrame:
     """Detect statistical and ML-based operational anomalies using IsolationForest."""
+    if contamination is None:
+        contamination = config.current_contamination
+
+    # Ensure contamination is within valid (0, 0.5] range
+    contamination = max(0.01, min(0.49, float(contamination)))
+
     df_copy = df.copy()
     if df_copy.empty or len(df_copy) < 5:
         df_copy["is_anomaly"] = False
