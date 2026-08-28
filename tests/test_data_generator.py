@@ -18,3 +18,4 @@ def test_ensure_sample_data_file():
     assert path.exists()
     df = pd.read_csv(path)
     assert not df.empty
+

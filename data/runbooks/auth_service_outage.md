@@ -22,3 +22,4 @@
    - Toggle backup SAML endpoint configuration in Feature Flags.
 4. **Session Extension Grace Period**:
    - Temporarily increase JWT expiry grace window by 15 minutes during active recovery.
+

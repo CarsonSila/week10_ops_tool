@@ -120,3 +120,4 @@ Write complete unit tests using `pytest` in `tests/`:
 | **Architecture** | Risk of app failing if grader has no paid OpenAI API key | Prompted for dual-mode architecture: live LLM + intelligent offline heuristic fallback | Always design AI tools to be resilient against missing keys and network failures. |
 | **Data & ML** | Static dummy data didn't capture realistic operational complexity | Prompted for multi-factor synthetic generator with realistic SLA breaches and blast radii | Rich, realistic synthetic data dramatically elevates demo impact and test robustness. |
 | **UI/UX** | Cluttered dashboard tabs | Prompted for tabbed layout with executive KPI cards and Plotly chart maps | Separating executive metrics from deep triage keeps the UX intuitive and presentation-ready. |
+

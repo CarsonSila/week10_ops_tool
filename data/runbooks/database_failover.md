@@ -25,3 +25,4 @@
 4. **Post-Recovery Verification**:
    - Confirm connection pool stabilization in PgBouncer.
    - Monitor error rate drop below 0.01% in Datadog/Grafana.
+

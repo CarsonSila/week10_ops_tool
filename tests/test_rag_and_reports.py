@@ -19,3 +19,4 @@ def test_generate_executive_daily_report():
     assert "Daily Executive Operations Briefing" in report
     assert "Global SLA Compliance" in report
     assert "2026-08-28" in report
+

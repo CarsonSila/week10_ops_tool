@@ -67,3 +67,4 @@ def generate_executive_daily_report(df: pd.DataFrame, report_date: str | None = 
 *OpsPulse AI - Automated Daily Operations Intelligence Report*
 """
     return report
+

@@ -37,3 +37,4 @@ class AppConfig:
     RUNBOOKS_PATH = RUNBOOKS_DIR
 
 config = AppConfig()
+

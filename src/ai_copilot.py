@@ -250,3 +250,4 @@ Include: Executive Summary, 5 Whys Root Cause, Chronological Timeline, and 4 Pre
         return resp.json()["choices"][0]["message"]["content"]
 
 ai_copilot = AICopilot()
+

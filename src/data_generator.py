@@ -184,3 +184,4 @@ def ensure_sample_data_file() -> Path:
 if __name__ == "__main__":
     path = ensure_sample_data_file()
     print(f"Sample incidents data generated at: {path}")
+

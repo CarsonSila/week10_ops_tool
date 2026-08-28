@@ -23,3 +23,4 @@
    - Invalidate edge Redis cache layer if cache stampede or cold cache is detected.
 4. **Traffic Shedding**:
    - Apply rate limit throttling to non-essential bot or batch API traffic.
+

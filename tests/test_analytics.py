@@ -50,3 +50,4 @@ def test_detect_operational_anomalies(sample_df):
 def test_get_at_risk_active_incidents(sample_df):
     at_risk = get_at_risk_active_incidents(sample_df)
     assert isinstance(at_risk, pd.DataFrame)
+

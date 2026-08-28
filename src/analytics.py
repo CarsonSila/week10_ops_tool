@@ -151,3 +151,4 @@ def get_at_risk_active_incidents(df: pd.DataFrame) -> pd.DataFrame:
 
     open_df["risk_level"] = open_df.apply(flag_risk, axis=1)
     return open_df.sort_values(by="sla_budget_used_pct", ascending=False)
+

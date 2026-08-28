@@ -26,3 +26,4 @@ def test_generate_post_mortem():
     assert "Incident Post-Mortem" in report
     assert "INC-1001" in report
     assert "Payment Gateway" in report
+

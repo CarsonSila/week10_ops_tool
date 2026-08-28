@@ -92,3 +92,4 @@
 - [ ] Run `streamlit run app.py` beforehand and ensure data is loaded.
 - [ ] Keep video length between 2:50 and 3:05.
 - [ ] Export video as `Week10_Product_Demo_[YourName].mp4`.
+
